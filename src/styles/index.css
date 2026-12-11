@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/*
+  Design tokens from DESIGN.md (YAML frontmatter). The generated screen (code.html)
+  uses these Material-style names, so we use them as-is.
+  `static` makes Tailwind emit every variable, so var(--color-*) also works in inline styles/SVG.
+
+  Radius mapping (design name -> class used here):
+    DEFAULT 2px -> rounded-xs   (badges)
+    lg      4px -> rounded-sm   (buttons, small blocks)
+    md      6px -> rounded-md   (icon tiles)
+    xl      8px -> rounded-lg   (cards)
+    full   12px -> rounded-xl   (avatar, as in the screen)
+*/
+@theme static {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces */
+  --color-background: #f8f9ff;
+  --color-surface: #f8f9ff;
+  --color-surface-dim: #cbdbf5;
+  --color-surface-bright: #f8f9ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-surface-variant: #d3e4fe;
+  --color-surface-tint: #4a5f81;
+  --color-on-background: #0b1c30;
+  --color-on-surface: #0b1c30;
+  --color-on-surface-variant: #44474e;
+  --color-inverse-surface: #213145;
+  --color-inverse-on-surface: #eaf1ff;
+  --color-outline: #74777e;
+  --color-outline-variant: #c4c6ce;
+
+  /* Primary (navy) */
+  --color-primary: #001632;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #142b4a;
+  --color-on-primary-container: #7d93b7;
+  --color-inverse-primary: #b2c7ee;
+  --color-primary-fixed: #d5e3ff;
+  --color-primary-fixed-dim: #b2c7ee;
+  --color-on-primary-fixed: #021c3a;
+  --color-on-primary-fixed-variant: #324768;
+
+  /* Secondary (orange) */
+  --color-secondary: #914d00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fc9430;
+  --color-on-secondary-container: #663500;
+  --color-secondary-fixed: #ffdcc3;
+  --color-secondary-fixed-dim: #ffb77d;
+  --color-on-secondary-fixed: #2f1500;
+  --color-on-secondary-fixed-variant: #6e3900;
+
+  /* Tertiary (green / fill) */
+  --color-tertiary: #001b0f;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #003220;
+  --color-on-tertiary-container: #00a673;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-tertiary-fixed-dim: #4edea3;
+  --color-on-tertiary-fixed: #002113;
+  --color-on-tertiary-fixed-variant: #005236;
+
+  /* Error (red / cut) */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Extras from the DESIGN.md prose */
+  --color-processing: #d97706;
+  --color-processing-soft: #fffbeb;
+  --color-processing-line: #fde68a;
+  --color-nav-active: #1e3e6b;
+
+  /* Radius */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Spacing names used by the design */
+  --spacing-margin: 1rem;
+  --spacing-margin-desktop: 1.5rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-desktop: 1.5rem;
+  --spacing-space-2xs: 0.125rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-space-lg: 1rem;
+  --spacing-space-xl: 1.5rem;
+  --spacing-space-2xl: 2rem;
+
+  /* Type scale */
+  --text-headline-xl: 1.75rem;
+  --text-headline-xl--line-height: 2.25rem;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-xl--font-weight: 600;
+
+  --text-headline-lg: 1.25rem;
+  --text-headline-lg--line-height: 1.75rem;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.125rem;
+  --text-headline-lg-mobile--line-height: 1.5rem;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1rem;
+  --text-headline-md--line-height: 1.375rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-body-lg: 0.9375rem;
+  --text-body-lg--line-height: 1.375rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.8125rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-mono-lg: 0.875rem;
+  --text-label-mono-lg--line-height: 1.25rem;
+  --text-label-mono-lg--font-weight: 500;
+
+  --text-label-mono-md: 0.75rem;
+  --text-label-mono-md--line-height: 1rem;
+  --text-label-mono-md--font-weight: 500;
+
+  --text-label-mono-sm: 0.6875rem;
+  --text-label-mono-sm--line-height: 0.875rem;
+  --text-label-mono-sm--font-weight: 500;
+
+  --text-label-ui: 0.6875rem;
+  --text-label-ui--line-height: 0.875rem;
+  --text-label-ui--letter-spacing: 0.04em;
+  --text-label-ui--font-weight: 600;
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* DESIGN.md: numeric/engineering text must use tabular figures */
+  .font-mono {
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom sheet slide-up */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 200ms ease-out;
+}
